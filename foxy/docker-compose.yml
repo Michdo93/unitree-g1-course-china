@@ -1,0 +1,27 @@
+version: '3'
+
+services:
+  ros2_foxy:
+    image: osrf/ros:foxy-desktop
+    container_name: ros2_foxy_sim
+    environment:
+      - DISPLAY=$DISPLAY
+      - QT_X11_NO_MITSHM=1
+      - XAUTHORITY=/tmp/.docker.xauth
+      - ROS_DOMAIN_ID=0
+      - RMW_IMPLEMENTATION=rmw_cyclonedds_cpp
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /tmp/.docker.xauth:/tmp/.docker.xauth:rw
+      - $HOME/.Xauthority:/root/.Xauthority:rw
+      - ./:/home/workspace:rw
+    network_mode: "host"
+    privileged: true
+    devices:
+      - /dev/dri:/dev/dri  # GPU access for hardware acceleration
+    command: bash -c "source /opt/ros/foxy/setup.bash && bash"
+    working_dir: /home/workspace
+    stdin_open: true
+    tty: true
+    restart: unless-stopped
+
