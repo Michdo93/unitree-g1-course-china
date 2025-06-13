@@ -2,7 +2,7 @@ version: '3'
 
 services:
   ros_noetic:
-    image: osrf/ros:noetic-desktop-full
+    image: g1_course:noetic
     container_name: ros_noetic_sim
     environment:
       - DISPLAY=$DISPLAY
@@ -14,14 +14,13 @@ services:
       - /tmp/.X11-unix:/tmp/.X11-unix:rw
       - /tmp/.docker.xauth:/tmp/.docker.xauth:rw
       - $HOME/.Xauthority:/root/.Xauthority:rw
-      - ./:/home/workspace:rw
+      - ./start_simulation.sh:/start_simulation.sh:ro
     network_mode: "host"
     privileged: true
     devices:
       - /dev/dri:/dev/dri  # GPU access for hardware acceleration
-    command: bash -c "source /opt/ros/noetic/setup.bash && bash"
-    working_dir: /home/workspace
+    working_dir: /home/robocup_g1
     stdin_open: true
     tty: true
+    command: /start_simulation.sh
     restart: unless-stopped
-
