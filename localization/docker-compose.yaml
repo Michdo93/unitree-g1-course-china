@@ -1,0 +1,23 @@
+services:
+  ros_noetic:
+    image: g1_course_ch3_2:noetic
+    container_name: g1_course_ch3_2
+    environment:
+      - DISPLAY=$DISPLAY
+      - QT_X11_NO_MITSHM=1
+      - XAUTHORITY=/tmp/.docker.xauth
+      - ROS_MASTER_URI=http://localhost:11311
+      - ROS_HOSTNAME=localhost
+    volumes:
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - /tmp/.docker.xauth:/tmp/.docker.xauth:rw
+      - $HOME/.Xauthority:/root/.Xauthority:rw
+    network_mode: "host"
+    privileged: true
+    devices:
+      - /dev/dri:/dev/dri  # GPU access for hardware acceleration
+    working_dir: /
+    stdin_open: true
+    tty: true
+    # command: /start_simulation.sh
+    restart: unless-stopped
